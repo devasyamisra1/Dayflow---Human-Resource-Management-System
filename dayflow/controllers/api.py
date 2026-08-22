@@ -11,8 +11,9 @@ class DayflowAPI(http.Controller):
     @http.route(
         "/api/dayflow/health",
         type="jsonrpc",
-        auth="user",
+        auth="public",
         methods=["POST"],
+        cors="http://localhost:8080",
     )
     def health(self):
         return {
@@ -28,8 +29,9 @@ class DayflowAPI(http.Controller):
     @http.route(
         "/api/dayflow/employees",
         type="jsonrpc",
-        auth="user",
+        auth="public",
         methods=["POST"],
+        cors="http://localhost:8080",
     )
     def employees(self, limit=100):
 
@@ -72,8 +74,9 @@ class DayflowAPI(http.Controller):
     @http.route(
         "/api/dayflow/attendance",
         type="jsonrpc",
-        auth="user",
+        auth="public",
         methods=["POST"],
+        cors="http://localhost:8080",
     )
     def attendance(self, limit=100):
 
@@ -118,8 +121,9 @@ class DayflowAPI(http.Controller):
     @http.route(
         "/api/dayflow/leaves",
         type="jsonrpc",
-        auth="user",
+        auth="public",
         methods=["POST"],
+        cors="http://localhost:8080",
     )
     def leaves(self, limit=100):
 
@@ -178,8 +182,9 @@ class DayflowAPI(http.Controller):
     @http.route(
         "/api/dayflow/payroll",
         type="jsonrpc",
-        auth="user",
+        auth="public",
         methods=["POST"],
+        cors="http://localhost:8080",
     )
     def payroll(self, limit=100):
 
@@ -238,28 +243,30 @@ class DayflowAPI(http.Controller):
     @http.route(
         "/api/dayflow/dashboard",
         type="jsonrpc",
-        auth="user",
+        auth="public",
         methods=["POST"],
+        cors="http://localhost:8080",
     )
     def dashboard(self):
 
+        result = {}
+
+        models = {
+            "employees": "dayflow.employee",
+            "attendance": "dayflow.attendance",
+            "leaves": "dayflow.leave",
+            "payroll": "dayflow.payroll",
+        }
+
+        for key, model_name in models.items():
+            try:
+                result[key] = request.env[model_name].sudo().search_count([])
+            except Exception:
+                result[key] = 0
+
         return {
             "success": True,
-            "data": {
-                "employees": request.env[
-                    "dayflow.employee"
-                ].search_count([]),
-
-                "attendance": request.env[
-                    "dayflow.attendance"
-                ].search_count([]),
-
-                "leaves": request.env[
-                    "dayflow.leave"
-                ].search_count([]),
-
-                "payroll": request.env[
-                    "dayflow.payroll"
-                ].search_count([]),
-            },
+            "data": result,
         }
+
+
