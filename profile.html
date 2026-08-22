@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Dayflow HR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; height: 100vh; overflow: hidden;">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav style="width: 250px; background: var(--df-primary); color: white; padding: var(--df-space-md); display: flex; flex-direction: column;">
+        <h2 style="margin: 10px 0 30px 16px; font-weight: 700; letter-spacing: -0.5px;">DAYFLOW HR</h2>
+        
+        <div style="flex: 1; overflow-y: auto;">
+            <div class="df-nav-section">My Space</div>
+            <ul class="df-nav-menu">
+                <li><a href="index.html" class="df-nav-item">Dashboard</a></li>
+                <li><a href="attendance.html" class="df-nav-item">My Attendance</a></li>
+                <li><a href="leave.html" class="df-nav-item">My Leaves</a></li>
+                <li><a href="payroll.html" class="df-nav-item">My Payroll</a></li>
+                <li><a href="profile.html" class="df-nav-item active">My Profile</a></li> 
+            </ul>
+
+            <div class="df-nav-section">Administration</div>
+            <ul class="df-nav-menu">
+                <li><a href="admin.html" class="df-nav-item">Admin Dashboard</a></li>
+                <li><a href="admin-employees.html" class="df-nav-item">Employees</a></li>
+                <li><a href="admin-leave.html" class="df-nav-item">Leave Approvals</a></li>
+                <li><a href="reports.html" class="df-nav-item">Reports</a></li>
+            </ul>
+        </div>
+        
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; margin-top: 16px;">
+            <button class="df-btn" style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;" onclick="window.location.href='login.html'">Log Out</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main style="flex: 1; padding: var(--df-space-lg); overflow-y: auto;">
+        
+        <div style="margin-bottom: var(--df-space-lg);">
+            <h1 style="margin-bottom: 4px;">My Profile</h1>
+            <p style="color: var(--df-text-muted); margin-top: 0;">Update your personal and contact information</p>
+        </div>
+
+        <div class="df-grid df-grid-2">
+            
+            <!-- Card 1: Avatar Display (Updates automatically!) -->
+            <div class="df-card" style="text-align: center; height: fit-content;">
+                <div style="width: 100px; height: 100px; background-color: var(--df-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; margin: var(--df-space-md) auto;">
+                    <span id="profile-initial">--</span>
+                </div>
+                <h2 id="profile-name" style="margin-bottom: var(--df-space-sm);">Loading...</h2>
+                <span id="profile-role" class="df-badge df-badge-success" style="margin-bottom: var(--df-space-sm);">--</span>
+            </div>
+
+            <!-- Card 2: Interactive Edit Form -->
+            <div class="df-card">
+                <div class="df-card-title">Edit Profile Details</div>
+                
+                <form id="profile-form">
+                    <div class="df-form-group">
+                        <label class="df-label" for="input-name">Full Name</label>
+                        <input type="text" id="input-name" class="df-input" required>
+                    </div>
+                    
+                    <div class="df-form-group">
+                        <label class="df-label" for="input-role">Job Title</label>
+                        <input type="text" id="input-role" class="df-input" required>
+                    </div>
+                    
+                    <div class="df-form-group">
+                        <label class="df-label" for="input-email">Email Address</label>
+                        <input type="email" id="input-email" class="df-input" required>
+                    </div>
+                    
+                    <div class="df-form-group">
+                        <label class="df-label" for="input-phone">Phone Number</label>
+                        <input type="tel" id="input-phone" class="df-input" required>
+                    </div>
+
+                    <p id="save-msg" style="color: var(--df-status-success); font-size: 14px; display: none; margin-bottom: 12px;">Profile updated successfully!</p>
+                    
+                    <button type="submit" id="save-btn" class="df-btn df-btn-primary" style="width: 100%;">Save Changes</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="profile.js"></script>
+</body>
+</html>

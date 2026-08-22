@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Dayflow HR</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: var(--df-primary);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: var(--df-space-xl);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="df-card login-card">
+            <h2 style="text-align: center; margin-top: 0; color: var(--df-primary);">DAYFLOW HR</h2>
+            <p id="form-subtitle" style="text-align: center; color: var(--df-text-muted); margin-bottom: var(--df-space-lg);">Please sign in to your account</p>
+            
+            <form id="login-form">
+                <!-- Name Input (Hidden by default for login, shown for sign up) -->
+                <div class="df-form-group" id="name-group" style="display: none;">
+                    <label class="df-label" for="name">Full Name</label>
+                    <input type="text" id="name" class="df-input" placeholder="e.g. Jane Doe">
+                </div>
+
+                <div class="df-form-group">
+                    <label class="df-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="df-input" placeholder="employee@company.com" required>
+                </div>
+                
+                <div class="df-form-group">
+                    <label class="df-label" for="password">Password</label>
+                    <input type="password" id="password" class="df-input" placeholder="••••••••" required>
+                </div>
+                
+                <p id="login-error" style="color: var(--df-status-danger); font-size: 14px; display: none; text-align: center;">Invalid credentials.</p>
+                
+                <button type="submit" id="login-btn" class="df-btn df-btn-accent" style="width: 100%; margin-top: var(--df-space-md);">Sign In</button>
+            </form>
+            
+            <!-- Toggle Link -->
+            <p style="text-align: center; margin-top: var(--df-space-md); font-size: 14px;">
+                <a href="#" id="toggle-mode" style="color: var(--df-primary); text-decoration: none; font-weight: 500;">Don't have an account? Sign up here.</a>
+            </p>
+
+            <p style="text-align: center; font-size: 12px; color: var(--df-text-muted); margin-top: var(--df-space-lg);">
+                Odoo Hackathon 2026 - Demo
+            </p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
