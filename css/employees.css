@@ -1,0 +1,6 @@
+.directory-toolbar {
+  display: grid; grid-template-columns: 1fr 220px; gap: 12px; padding: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.directory-count { color: var(--text-muted); font-size: 14px; }
+@media (max-width: 650px) { .directory-toolbar { grid-template-columns: 1fr; } }

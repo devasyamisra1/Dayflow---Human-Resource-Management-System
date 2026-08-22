@@ -1,0 +1,7 @@
+.payroll-highlight { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.payroll-stat { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; }
+.payroll-stat__label { color: var(--text-secondary); font-size: 13px; }
+.payroll-stat__value { margin-top: 7px; font-size: 26px; font-weight: 750; }
+.payroll-stat__value--positive { color: var(--success); }
+.payroll-note { color: var(--text-secondary); font-size: 12px; margin-top: 6px; }
+@media (max-width: 800px) { .payroll-highlight { grid-template-columns: 1fr; } }

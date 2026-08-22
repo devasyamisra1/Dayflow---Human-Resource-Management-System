@@ -1,0 +1,11 @@
+.leave-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.leave-balance { padding: 18px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--surface); }
+.leave-balance__top { display: flex; justify-content: space-between; gap: 10px; color: var(--text-secondary); font-size: 13px; }
+.leave-balance__value { margin-top: 8px; font-size: 28px; font-weight: 750; }
+.leave-balance__meta { margin-top: 5px; color: var(--text-secondary); font-size: 12px; }
+.progress { height: 7px; background: #eceef4; border-radius: 999px; overflow: hidden; margin-top: 13px; }
+.progress > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.leave-actions { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+@media (max-width: 800px) { .leave-summary { grid-template-columns: 1fr; } }
+
+.attendance-line-chart{padding:18px}.attendance-line-chart svg{width:100%;height:auto;display:block}.report-axis{stroke:var(--border-color)}.report-line{fill:none;stroke-width:3}.report-line--present{stroke:var(--success)}.report-line--absent{stroke:var(--error)}.report-line--half{stroke:var(--warning)}.report-line--leave{stroke:var(--info)}.point--present{fill:var(--success)}.point--absent{fill:var(--error)}.point--half{fill:var(--warning)}.point--leave{fill:var(--info)}.report-axis-label{fill:var(--text-secondary);font-size:12px}.report-legend span:nth-child(1){color:var(--success)}.report-legend span:nth-child(2){color:var(--error)}.report-legend span:nth-child(3){color:var(--warning)}.report-legend span:nth-child(4){color:var(--info)}
