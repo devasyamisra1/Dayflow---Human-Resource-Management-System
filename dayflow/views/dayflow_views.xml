@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== EMPLOYEES ==================== -->
+
+    <record id="view_dayflow_employee_list" model="ir.ui.view">
+        <field name="name">dayflow.employee.list</field>
+        <field name="model">dayflow.employee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="job_title"/>
+                <field name="department"/>
+                <field name="email"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dayflow_employee_form" model="ir.ui.view">
+        <field name="name">dayflow.employee.form</field>
+        <field name="model">dayflow.employee</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="name"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+
+                        <group>
+                            <field name="job_title"/>
+                            <field name="department"/>
+                            <field name="joining_date"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ==================== ATTENDANCE ==================== -->
+
+    <record id="view_dayflow_attendance_list" model="ir.ui.view">
+        <field name="name">dayflow.attendance.list</field>
+        <field name="model">dayflow.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dayflow_attendance_form" model="ir.ui.view">
+        <field name="name">dayflow.attendance.form</field>
+        <field name="model">dayflow.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="check_in"/>
+                        <field name="check_out"/>
+                        <field name="status"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ==================== LEAVE ==================== -->
+
+    <record id="view_dayflow_leave_list" model="ir.ui.view">
+        <field name="name">dayflow.leave.list</field>
+        <field name="model">dayflow.leave</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="leave_type"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dayflow_leave_form" model="ir.ui.view">
+        <field name="name">dayflow.leave.form</field>
+        <field name="model">dayflow.leave</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="leave_type"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="reason"/>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ==================== PAYROLL ==================== -->
+
+    <record id="view_dayflow_payroll_list" model="ir.ui.view">
+        <field name="name">dayflow.payroll.list</field>
+        <field name="model">dayflow.payroll</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="basic_salary"/>
+                <field name="allowances"/>
+                <field name="deductions"/>
+                <field name="net_salary"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dayflow_payroll_form" model="ir.ui.view">
+        <field name="name">dayflow.payroll.form</field>
+        <field name="model">dayflow.payroll</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+
+                        <group>
+                            <field name="basic_salary"/>
+                            <field name="allowances"/>
+                            <field name="deductions"/>
+                            <field name="net_salary"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ==================== ACTIONS ==================== -->
+
+    <record id="action_dayflow_employee" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">dayflow.employee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_dayflow_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">dayflow.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_dayflow_leave" model="ir.actions.act_window">
+        <field name="name">Leave</field>
+        <field name="res_model">dayflow.leave</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_dayflow_payroll" model="ir.actions.act_window">
+        <field name="name">Payroll</field>
+        <field name="res_model">dayflow.payroll</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ==================== MENUS ==================== -->
+
+    <menuitem
+        id="menu_dayflow_root"
+        name="DAYFLOW"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_dayflow_employee"
+        name="Employees"
+        parent="menu_dayflow_root"
+        action="action_dayflow_employee"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_dayflow_attendance"
+        name="Attendance"
+        parent="menu_dayflow_root"
+        action="action_dayflow_attendance"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_dayflow_leave"
+        name="Leave"
+        parent="menu_dayflow_root"
+        action="action_dayflow_leave"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_dayflow_payroll"
+        name="Payroll"
+        parent="menu_dayflow_root"
+        action="action_dayflow_payroll"
+        sequence="40"
+    />
+
+</odoo>
