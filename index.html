@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayFlow HR</title>
+  <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/attendance.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/profile.css" />
+  <link rel="stylesheet" href="./css/employees.css" />
+  <link rel="stylesheet" href="./css/leave.css" />
+  <link rel="stylesheet" href="./css/payroll.css" />
+  <link rel="stylesheet" href="./css/hr-dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__mark">D</div>
+        <div><strong>DayFlow</strong><span>HR Workspace</span></div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section">
+          <span class="nav-section__title">Employee</span>
+          <a href="#dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
+          <a href="#attendance" class="nav-link" data-route="attendance">Attendance</a>
+          <a href="#leave" class="nav-link" data-route="leave">Leave</a>
+          <a href="#payroll" class="nav-link" data-route="payroll">Payroll</a>
+          <a href="#profile" class="nav-link" data-route="profile">My Profile</a>
+        </div>
+        <div class="nav-section">
+          <span class="nav-section__title">HR</span>
+          <a href="#hr" class="nav-link" data-route="hr">HR Dashboard</a>
+          <a href="#hr-leaves" class="nav-link" data-route="hr-leaves">Leave Approval</a>
+          <a href="#reports" class="nav-link" data-route="reports">Reports</a>
+          <a href="#employees" class="nav-link" data-route="employees">Employees</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        Mock API mode
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Odoo Hackathon</span>
+          <h2 id="route-title">Dashboard</h2>
+        </div>
+        <a href="#profile" class="user-chip user-chip--link">
+          <span class="avatar">DB</span>
+          <span>Dev B</span>
+        </a>
+      </header>
+      <section id="app" class="page-container" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

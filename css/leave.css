@@ -1,0 +1,9 @@
+.leave-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.leave-balance { padding: 18px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--surface); }
+.leave-balance__top { display: flex; justify-content: space-between; gap: 10px; color: var(--text-secondary); font-size: 13px; }
+.leave-balance__value { margin-top: 8px; font-size: 28px; font-weight: 750; }
+.leave-balance__meta { margin-top: 5px; color: var(--text-secondary); font-size: 12px; }
+.progress { height: 7px; background: #eceef4; border-radius: 999px; overflow: hidden; margin-top: 13px; }
+.progress > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.leave-actions { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+@media (max-width: 800px) { .leave-summary { grid-template-columns: 1fr; } }
