@@ -1,0 +1,185 @@
+/* ============================================================
+   DAYFLOW DESIGN SYSTEM & SHARED CLASSES
+   ============================================================ */
+
+/* 1. Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* 2. Global Variables */
+:root {
+  /* Brand Colors */
+  --df-primary: #1E3A8A; 
+  --df-accent: #0D9488;
+  --df-bg-neutral: #F3F4F6;
+  --df-surface: #FFFFFF;
+  --df-text-main: #111827;
+  --df-text-muted: #6B7280;
+  
+  /* Status Colors (For your leave/attendance badges) */
+  --df-status-success: #10B981; /* Approved, Present */
+  --df-status-warning: #F59E0B; /* Pending */
+  --df-status-danger: #EF4444;  /* Rejected, Absent */
+
+  /* Spacing System */
+  --df-space-sm: 8px;
+  --df-space-md: 16px;
+  --df-space-lg: 24px;
+  --df-space-xl: 32px;
+  
+  /* Borders & Shadows */
+  --df-radius: 8px;
+  --df-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Base Styles */
+body {
+  background-color: var(--df-bg-neutral);
+  color: var(--df-text-main);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   COMPONENTS & UTILITIES
+   ============================================================ */
+
+/* --- NAVIGATION (SIDEBAR) --- */
+.df-nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.df-nav-item {
+    display: block;
+    padding: 10px 16px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-radius: var(--df-radius);
+    margin-bottom: 4px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.df-nav-item:hover, .df-nav-item.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.df-nav-section {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 24px 0 8px 16px;
+}
+
+/* --- LAYOUT UTILITIES --- */
+.df-grid {
+    display: grid;
+    gap: var(--df-space-md);
+    margin-bottom: var(--df-space-lg);
+}
+
+.df-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.df-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* --- CARDS --- */
+.df-card {
+  background: var(--df-surface);
+  border-radius: var(--df-radius);
+  box-shadow: var(--df-shadow);
+  padding: var(--df-space-md);
+  margin-bottom: var(--df-space-md);
+}
+
+.df-card-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: var(--df-space-md);
+  border-bottom: 1px solid #E5E7EB;
+  padding-bottom: var(--df-space-sm);
+}
+
+/* --- BUTTONS --- */
+.df-btn {
+  padding: 8px 16px;
+  border-radius: var(--df-radius);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: inherit;
+}
+
+.df-btn:hover { opacity: 0.9; }
+.df-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.df-btn-primary {
+  background-color: var(--df-primary);
+  color: white;
+}
+
+.df-btn-accent {
+  background-color: var(--df-accent);
+  color: white;
+}
+
+.df-btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--df-primary);
+  color: var(--df-primary);
+}
+
+/* --- BADGES --- */
+.df-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: var(--df-primary);
+    color: white;
+}
+
+.df-badge-success { background-color: var(--df-status-success); }
+.df-badge-warning { background-color: var(--df-status-warning); }
+.df-badge-danger { background-color: var(--df-status-danger); }
+
+/* --- FORM INPUTS (Added for Developer B) --- */
+.df-form-group {
+    margin-bottom: var(--df-space-md);
+}
+
+.df-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--df-text-main);
+}
+
+/* Grouping text inputs, selects, and textareas so they match */
+.df-input, .df-select, .df-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: var(--df-radius);
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box; /* Prevents padding from breaking width */
+    transition: border-color 0.2s;
+}
+
+.df-input:focus, .df-select:focus, .df-textarea:focus {
+    outline: none;
+    border-color: var(--df-primary);
+    box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.2);
+}

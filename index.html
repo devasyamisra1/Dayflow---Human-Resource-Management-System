@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dayflow HR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="display: flex; height: 100vh; overflow: hidden;">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav style="width: 250px; background: var(--df-primary); color: white; padding: var(--df-space-md); display: flex; flex-direction: column;">
+    <h2 style="margin: 10px 0 30px 16px; font-weight: 700; letter-spacing: -0.5px;">DAYFLOW HR</h2>
+    
+    <div style="flex: 1; overflow-y: auto;">
+        <!-- Employee Section -->
+        <div class="df-nav-section">My Space</div>
+        <ul class="df-nav-menu">
+            <li><a href="index.html" class="df-nav-item active">Dashboard</a></li>
+            <li><a href="attendance.html" class="df-nav-item">My Attendance</a></li>
+            <li><a href="leave.html" class="df-nav-item">My Leaves</a></li>
+            <li><a href="payroll.html" class="df-nav-item">My Payroll</a></li>
+            <li><a href="profile.html" class="df-nav-item">My Profile</a></li>
+        </ul>
+
+        <!-- Admin Section (For HR/Admin Users) -->
+        <div class="df-nav-section">Administration</div>
+        <ul class="df-nav-menu">
+            <li><a href="admin.html" class="df-nav-item">Admin Dashboard</a></li>
+            <li><a href="admin-employees.html" class="df-nav-item">Employees</a></li>
+            <li><a href="admin-leave.html" class="df-nav-item">Leave Approvals</a></li>
+            <li><a href="reports.html" class="df-nav-item">Reports</a></li>
+        </ul>
+    </div>
+    
+    <!-- User Logout Area at bottom of sidebar -->
+    <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; margin-top: 16px;">
+        <button class="df-btn" style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: white;">Log Out</button>
+    </div>
+</nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main style="flex: 1; padding: var(--df-space-lg); overflow-y: auto;">
+        
+        <h2>Welcome to Dayflow</h2>
+        
+        <!-- Example of how we use our CSS components -->
+        <div class="df-card">
+            <div class="df-card-title">Quick Actions</div>
+            <p style="color: var(--df-text-muted);">This is how a card looks using just HTML and CSS.</p>
+            <button class="df-btn df-btn-accent" onclick="testClick()">Test Button</button>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
