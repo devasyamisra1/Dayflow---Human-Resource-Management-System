@@ -5,75 +5,6 @@ from odoo.http import request
 class DayflowAPI(http.Controller):
 
     # =========================================================
-    # HELPERS
-    # =========================================================
-
-    def _check_model(self, model_name):
-        if model_name not in request.env:
-            return None
-        return request.env[model_name]
-
-    def _serialize(self, record):
-        fields = record._fields
-        data = {"id": record.id}
-
-        for name, field in fields.items():
-            if name in ("id", "create_uid", "write_uid", "create_date", "write_date"):
-                continue
-
-            try:
-                value = record[name]
-
-                if field.type == "many2one":
-                    data[name] = (
-                        {
-                            "id": value.id,
-                            "name": value.display_name,
-                        }
-                        if value
-                        else None
-                    )
-
-                elif field.type in ("one2many", "many2many"):
-                    data[name] = [
-                        {
-                            "id": r.id,
-                            "name": r.display_name,
-                        }
-                        for r in value
-                    ]
-
-                elif field.type in ("date", "datetime"):
-                    data[name] = str(value) if value else None
-
-                else:
-                    data[name] = value
-
-            except Exception:
-                data[name] = None
-
-        return data
-
-    def _get_records(self, model_name, limit=100):
-        model = self._check_model(model_name)
-
-        if not model:
-            return {
-                "success": False,
-                "error": f"Model {model_name} not found",
-            }
-
-        model.check_access_rights("read")
-
-        records = model.search([], limit=min(int(limit), 500))
-
-        return {
-            "success": True,
-            "count": len(records),
-            "data": [self._serialize(r) for r in records],
-        }
-
-    # =========================================================
     # HEALTH
     # =========================================================
 
@@ -101,178 +32,37 @@ class DayflowAPI(http.Controller):
         methods=["POST"],
     )
     def employees(self, limit=100):
-        return self._get_records("dayflow.employee", limit)
 
-    @http.route(
-        "/api/dayflow/employees/get",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def employee_get(self, employee_id=None):
+        Employee = request.env["dayflow.employee"]
 
-        if not employee_id:
-            return {
-                "success": False,
-                "error": "employee_id is required",
-            }
+        try:
+            limit = max(1, min(int(limit), 500))
+        except (TypeError, ValueError):
+            limit = 100
 
-        model = self._check_model("dayflow.employee")
-
-        if not model:
-            return {
-                "success": False,
-                "error": "Employee model not found",
-            }
-
-        model.check_access_rights("read")
-
-        employee = model.browse(int(employee_id))
-
-        if not employee.exists():
-            return {
-                "success": False,
-                "error": "Employee not found",
-            }
+        records = Employee.search([], limit=limit)
 
         return {
             "success": True,
-            "data": self._serialize(employee),
-        }
-
-    @http.route(
-        "/api/dayflow/employees/create",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def employee_create(self, values=None):
-
-        if not isinstance(values, dict):
-            return {
-                "success": False,
-                "error": "values must be an object",
-            }
-
-        model = self._check_model("dayflow.employee")
-
-        if not model:
-            return {
-                "success": False,
-                "error": "Employee model not found",
-            }
-
-        model.check_access_rights("create")
-
-        clean_values = {
-            key: value
-            for key, value in values.items()
-            if key in model._fields and not key.startswith("__")
-        }
-
-        if not clean_values:
-            return {
-                "success": False,
-                "error": "No valid fields supplied",
-            }
-
-        employee = model.create(clean_values)
-
-        return {
-            "success": True,
-            "message": "Employee created",
-            "data": self._serialize(employee),
-        }
-
-    @http.route(
-        "/api/dayflow/employees/update",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def employee_update(self, employee_id=None, values=None):
-
-        if not employee_id:
-            return {
-                "success": False,
-                "error": "employee_id is required",
-            }
-
-        if not isinstance(values, dict):
-            return {
-                "success": False,
-                "error": "values must be an object",
-            }
-
-        model = self._check_model("dayflow.employee")
-
-        if not model:
-            return {
-                "success": False,
-                "error": "Employee model not found",
-            }
-
-        model.check_access_rights("write")
-
-        employee = model.browse(int(employee_id))
-
-        if not employee.exists():
-            return {
-                "success": False,
-                "error": "Employee not found",
-            }
-
-        clean_values = {
-            key: value
-            for key, value in values.items()
-            if key in model._fields and not key.startswith("__")
-        }
-
-        employee.write(clean_values)
-
-        return {
-            "success": True,
-            "message": "Employee updated",
-            "data": self._serialize(employee),
-        }
-
-    @http.route(
-        "/api/dayflow/employees/delete",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def employee_delete(self, employee_id=None):
-
-        if not employee_id:
-            return {
-                "success": False,
-                "error": "employee_id is required",
-            }
-
-        model = self._check_model("dayflow.employee")
-
-        if not model:
-            return {
-                "success": False,
-                "error": "Employee model not found",
-            }
-
-        model.check_access_rights("unlink")
-
-        employee = model.browse(int(employee_id))
-
-        if not employee.exists():
-            return {
-                "success": False,
-                "error": "Employee not found",
-            }
-
-        employee.unlink()
-
-        return {
-            "success": True,
-            "message": "Employee deleted",
+            "count": len(records),
+            "data": [
+                {
+                    "id": r.id,
+                    "employee_id": r.employee_id,
+                    "name": r.name,
+                    "email": r.email,
+                    "phone": r.phone,
+                    "job_title": r.job_title,
+                    "department": r.department,
+                    "joining_date": (
+                        str(r.joining_date)
+                        if r.joining_date
+                        else None
+                    ),
+                    "status": r.status,
+                }
+                for r in records
+            ],
         }
 
     # =========================================================
@@ -286,43 +76,39 @@ class DayflowAPI(http.Controller):
         methods=["POST"],
     )
     def attendance(self, limit=100):
-        return self._get_records("dayflow.attendance", limit)
 
-    @http.route(
-        "/api/dayflow/attendance/create",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def attendance_create(self, values=None):
+        Attendance = request.env["dayflow.attendance"]
 
-        if not isinstance(values, dict):
-            return {
-                "success": False,
-                "error": "values must be an object",
-            }
+        try:
+            limit = max(1, min(int(limit), 500))
+        except (TypeError, ValueError):
+            limit = 100
 
-        model = self._check_model("dayflow.attendance")
-
-        if not model:
-            return {
-                "success": False,
-                "error": "Attendance model not found",
-            }
-
-        model.check_access_rights("create")
-
-        clean_values = {
-            key: value
-            for key, value in values.items()
-            if key in model._fields
-        }
-
-        record = model.create(clean_values)
+        records = Attendance.search([], limit=limit)
 
         return {
             "success": True,
-            "data": self._serialize(record),
+            "count": len(records),
+            "data": [
+                {
+                    "id": r.id,
+                    "employee_id": r.employee_id.id,
+                    "employee_name": r.employee_id.display_name,
+                    "check_in": (
+                        str(r.check_in)
+                        if r.check_in
+                        else None
+                    ),
+                    "check_out": (
+                        str(r.check_out)
+                        if r.check_out
+                        else None
+                    ),
+                    "status": r.status,
+                    "notes": r.notes,
+                }
+                for r in records
+            ],
         }
 
     # =========================================================
@@ -336,43 +122,53 @@ class DayflowAPI(http.Controller):
         methods=["POST"],
     )
     def leaves(self, limit=100):
-        return self._get_records("dayflow.leave", limit)
 
-    @http.route(
-        "/api/dayflow/leaves/create",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def leave_create(self, values=None):
+        Leave = request.env["dayflow.leave"]
 
-        if not isinstance(values, dict):
-            return {
-                "success": False,
-                "error": "values must be an object",
+        try:
+            limit = max(1, min(int(limit), 500))
+        except (TypeError, ValueError):
+            limit = 100
+
+        records = Leave.search([], limit=limit)
+
+        data = []
+
+        for r in records:
+            item = {
+                "id": r.id,
             }
 
-        model = self._check_model("dayflow.leave")
+            for field_name in r._fields:
+                if field_name in (
+                    "id",
+                    "create_uid",
+                    "write_uid",
+                    "create_date",
+                    "write_date",
+                ):
+                    continue
 
-        if not model:
-            return {
-                "success": False,
-                "error": "Leave model not found",
-            }
+                try:
+                    value = r[field_name]
 
-        model.check_access_rights("create")
+                    if hasattr(value, "ids"):
+                        item[field_name] = value.ids
+                    else:
+                        item[field_name] = (
+                            str(value)
+                            if value is not False
+                            else None
+                        )
+                except Exception:
+                    item[field_name] = None
 
-        clean_values = {
-            key: value
-            for key, value in values.items()
-            if key in model._fields
-        }
-
-        record = model.create(clean_values)
+            data.append(item)
 
         return {
             "success": True,
-            "data": self._serialize(record),
+            "count": len(data),
+            "data": data,
         }
 
     # =========================================================
@@ -386,43 +182,53 @@ class DayflowAPI(http.Controller):
         methods=["POST"],
     )
     def payroll(self, limit=100):
-        return self._get_records("dayflow.payroll", limit)
 
-    @http.route(
-        "/api/dayflow/payroll/create",
-        type="jsonrpc",
-        auth="user",
-        methods=["POST"],
-    )
-    def payroll_create(self, values=None):
+        Payroll = request.env["dayflow.payroll"]
 
-        if not isinstance(values, dict):
-            return {
-                "success": False,
-                "error": "values must be an object",
+        try:
+            limit = max(1, min(int(limit), 500))
+        except (TypeError, ValueError):
+            limit = 100
+
+        records = Payroll.search([], limit=limit)
+
+        data = []
+
+        for r in records:
+            item = {
+                "id": r.id,
             }
 
-        model = self._check_model("dayflow.payroll")
+            for field_name in r._fields:
+                if field_name in (
+                    "id",
+                    "create_uid",
+                    "write_uid",
+                    "create_date",
+                    "write_date",
+                ):
+                    continue
 
-        if not model:
-            return {
-                "success": False,
-                "error": "Payroll model not found",
-            }
+                try:
+                    value = r[field_name]
 
-        model.check_access_rights("create")
+                    if hasattr(value, "ids"):
+                        item[field_name] = value.ids
+                    else:
+                        item[field_name] = (
+                            str(value)
+                            if value is not False
+                            else None
+                        )
+                except Exception:
+                    item[field_name] = None
 
-        clean_values = {
-            key: value
-            for key, value in values.items()
-            if key in model._fields
-        }
-
-        record = model.create(clean_values)
+            data.append(item)
 
         return {
             "success": True,
-            "data": self._serialize(record),
+            "count": len(data),
+            "data": data,
         }
 
     # =========================================================
@@ -437,28 +243,23 @@ class DayflowAPI(http.Controller):
     )
     def dashboard(self):
 
-        result = {}
-
-        models = {
-            "employees": "dayflow.employee",
-            "attendance": "dayflow.attendance",
-            "leaves": "dayflow.leave",
-            "payroll": "dayflow.payroll",
-        }
-
-        for key, model_name in models.items():
-            model = self._check_model(model_name)
-
-            if model:
-                try:
-                    model.check_access_rights("read")
-                    result[key] = model.search_count([])
-                except Exception:
-                    result[key] = 0
-            else:
-                result[key] = 0
-
         return {
             "success": True,
-            "data": result,
+            "data": {
+                "employees": request.env[
+                    "dayflow.employee"
+                ].search_count([]),
+
+                "attendance": request.env[
+                    "dayflow.attendance"
+                ].search_count([]),
+
+                "leaves": request.env[
+                    "dayflow.leave"
+                ].search_count([]),
+
+                "payroll": request.env[
+                    "dayflow.payroll"
+                ].search_count([]),
+            },
         }
